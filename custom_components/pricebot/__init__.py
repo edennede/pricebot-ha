@@ -19,6 +19,7 @@ from .const import (
     DATA_SESSIONS,
     DATA_TARGET,
     DOMAIN,
+    ICONSET_URL,
     PANEL_COMPONENT,
     PANEL_ICON,
     PANEL_STATIC_URL,
@@ -45,6 +46,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     await hass.http.async_register_static_paths(
         [StaticPathConfig(PANEL_STATIC_URL, str(Path(__file__).parent / "frontend"), False)]
     )
+    # Icône « pricebot:radar » du menu latéral (le numéro de version force le rechargement du cache)
+    frontend.add_extra_js_url(hass, f"{ICONSET_URL}?v={VERSION}")
     return True
 
 
