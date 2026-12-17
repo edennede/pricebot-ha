@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PriceBot",
+        "description": "Address of the bots' web admin (vinted-bot container) and machine token (PRICEBOT_API_TOKEN in /etc/pricebot/vinted-web.env).",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "token": "PriceBot token"
+        },
+        "data_description": {
+          "host": "Container IP address or hostname, e.g. 192.168.0.183.",
+          "port": "Web admin port (default 5000).",
+          "token": "Never shown or sent to the browser."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the bots: check address, port and the container firewall.",
+      "invalid_auth": "Token rejected.",
+      "blocked": "Too many attempts: the bots block access for 10 minutes.",
+      "not_pricebot": "This service does not answer like the PriceBot admin (0.1.0 or later required).",
+      "invalid_host": "Invalid address.",
+      "unknown": "Unexpected error, see the logs."
+    },
+    "abort": {
+      "single_instance_allowed": "PriceBot is already configured.",
+      "already_configured": "PriceBot is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "quota_month": {
+        "name": "API credits this month"
+      },
+      "quota_day": {
+        "name": "API credits today"
+      }
+    },
+    "binary_sensor": {
+      "vinted_running": {
+        "name": "Vinted bot running"
+      },
+      "decathlon_running": {
+        "name": "Decathlon bot running"
+      }
+    },
+    "switch": {
+      "vinted": {
+        "name": "Vinted bot"
+      },
+      "decathlon": {
+        "name": "Decathlon monitoring"
+      }
+    },
+    "button": {
+      "check_now": {
+        "name": "Check Decathlon now (uses credits)"
+      }
+    }
+  }
+}

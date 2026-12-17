@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PriceBot",
+        "description": "Adresse de l'admin web des bots (conteneur vinted-bot) et jeton machine (PRICEBOT_API_TOKEN dans /etc/pricebot/vinted-web.env).",
+        "data": {
+          "host": "Hôte",
+          "port": "Port",
+          "token": "Jeton PriceBot"
+        },
+        "data_description": {
+          "host": "Adresse IP ou nom d'hôte du conteneur, par exemple 192.168.0.183.",
+          "port": "Port de l'admin web (5000 par défaut).",
+          "token": "Jamais affiché ni transmis au navigateur."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Bots injoignables : vérifie l'adresse, le port et le pare-feu du conteneur.",
+      "invalid_auth": "Jeton refusé.",
+      "blocked": "Trop d'essais : les bots bloquent l'accès pendant 10 minutes.",
+      "not_pricebot": "Ce service ne répond pas comme l'admin PriceBot (version 0.1.0 ou plus requise).",
+      "invalid_host": "Adresse invalide.",
+      "unknown": "Erreur inattendue, voir les journaux."
+    },
+    "abort": {
+      "single_instance_allowed": "PriceBot est déjà configuré.",
+      "already_configured": "PriceBot est déjà configuré."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "quota_month": {
+        "name": "Crédits API du mois"
+      },
+      "quota_day": {
+        "name": "Crédits API du jour"
+      }
+    },
+    "binary_sensor": {
+      "vinted_running": {
+        "name": "Bot Vinted en marche"
+      },
+      "decathlon_running": {
+        "name": "Bot Decathlon en marche"
+      }
+    },
+    "switch": {
+      "vinted": {
+        "name": "Bot Vinted"
+      },
+      "decathlon": {
+        "name": "Surveillance Decathlon"
+      }
+    },
+    "button": {
+      "check_now": {
+        "name": "Vérifier Decathlon maintenant (consomme des crédits)"
+      }
+    }
+  }
+}
