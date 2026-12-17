@@ -61,7 +61,8 @@ class PriceBotPanel extends HTMLElement {
     this._rendered = true;
     this.shadowRoot.innerHTML = `
       <style>
-        :host { display: flex; flex-direction: column; height: 100%; background: var(--primary-background-color); }
+        :host { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden;
+                background: var(--primary-background-color); }
         header {
           display: flex; align-items: center; gap: 4px; height: 56px; min-height: 56px; padding: 0 8px 0 4px;
           background: var(--app-header-background-color, var(--primary-color));
@@ -78,7 +79,7 @@ class PriceBotPanel extends HTMLElement {
         button:hover { background: rgba(255, 255, 255, 0.12); }
         button[hidden] { display: none; }
         svg { width: 24px; height: 24px; fill: currentColor; }
-        iframe { flex: 1; width: 100%; border: 0; display: block; background: var(--primary-background-color); }
+        iframe { flex: 1 1 auto; min-height: 0; width: 100%; border: 0; display: block; background: var(--primary-background-color); }
         .msg { padding: 24px; color: var(--primary-text-color); font-family: var(--paper-font-body1_-_font-family, sans-serif); }
         .msg.error { color: var(--error-color, #db4437); }
       </style>
