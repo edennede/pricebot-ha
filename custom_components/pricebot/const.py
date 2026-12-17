@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import timedelta
 
 DOMAIN = "pricebot"
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 
 CONF_TOKEN = "token"
 DEFAULT_PORT = 5000
