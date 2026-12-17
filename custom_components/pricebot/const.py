@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import timedelta
 
 DOMAIN = "pricebot"
-VERSION = "0.1.4"
+VERSION = "0.1.5"
 
 CONF_TOKEN = "token"
 DEFAULT_PORT = 5000
@@ -14,8 +14,9 @@ DEFAULT_PORT = 5000
 PANEL_URL_PATH = "pricebot"
 PANEL_COMPONENT = "pricebot-panel"
 PANEL_TITLE = "PriceBot"
-PANEL_ICON = "mdi:tag-search"
+PANEL_ICON = "pricebot:radar"   # icône du jeu pricebot (frontend/pricebot-iconset.js)
 PANEL_STATIC_URL = "/pricebot_static"
+ICONSET_URL = f"{PANEL_STATIC_URL}/pricebot-iconset.js"
 
 # Session + proxy
 SESSION_URL = "/api/pricebot/session"
