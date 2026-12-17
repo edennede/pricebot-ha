@@ -1,5 +1,6 @@
 // Panneau PriceBot : ouvre une session (administrateur HA) puis affiche l'admin des bots
 // dans un iframe same-origin servi par le proxy /api/pricebot/ui/.
+// Transmet le mode clair / sombre de Home Assistant à la page (attribut data-theme).
 
 const PRICEBOT_RENEW_MS = 15 * 60 * 1000;
 const PRICEBOT_MENU_ICON =
@@ -19,10 +20,12 @@ class PriceBotPanel extends HTMLElement {
     this._timer = null;
     this._retried = false;
     this._currentPath = null;
+    this._theme = null;
   }
 
   set hass(hass) {
     this._hass = hass;
+    this._applyTheme();
     this._maybeStart();
   }
 
@@ -97,6 +100,27 @@ class PriceBotPanel extends HTMLElement {
     this.shadowRoot.getElementById("reload").addEventListener("click", () => this._openSession(true));
     this.shadowRoot.getElementById("frame").addEventListener("load", () => this._onFrameLoad());
     this._updateMenuButton();
+    this._applyTheme();
+  }
+
+  _currentTheme() {
+    const themes = this._hass && this._hass.themes;
+    return themes && themes.darkMode ? "dark" : "light";
+  }
+
+  _applyTheme(force) {
+    if (!this._rendered || !this._hass) return;
+    const theme = this._currentTheme();
+    if (!force && theme === this._theme) return;
+    this._theme = theme;
+    const frame = this.shadowRoot.getElementById("frame");
+    frame.setAttribute("data-theme", theme);
+    try {
+      const doc = frame.contentDocument;
+      if (doc && doc.documentElement) doc.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      // Page d'une autre origine : ne devrait pas arriver.
+    }
   }
 
   _updateMenuButton() {
@@ -150,6 +174,7 @@ class PriceBotPanel extends HTMLElement {
     } catch (e) {
       // Page d'une autre origine : ne devrait pas arriver.
     }
+    this._applyTheme(true);
     if (marker === "session-expired" && !this._retried) {
       this._retried = true;
       try {
