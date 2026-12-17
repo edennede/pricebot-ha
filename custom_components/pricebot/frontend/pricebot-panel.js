@@ -134,7 +134,7 @@ class PriceBotPanel extends HTMLElement {
     const frame = this.shadowRoot.getElementById("frame");
     const target = this._currentPath && this._currentPath.startsWith(this._base)
       ? this._currentPath
-      : this._base + "vinted";
+      : this._base;
     this._retried = false;
     frame.src = target;
   }
