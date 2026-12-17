@@ -78,6 +78,22 @@ def _purge_sessions(sessions: dict[str, dict[str, Any]]) -> None:
         sessions.pop(oldest, None)
 
 
+async def _read_all(stream: aiohttp.StreamReader, limit: int) -> bytes | None:
+    """Lit TOUT le flux (jusqu'à la fin), ou None si la limite est dépassée.
+
+    StreamReader.read(n) ne renvoie que ce qui est déjà arrivé : il ne faut jamais s'en servir
+    pour lire un corps complet, sinon les réponses découpées en plusieurs paquets sont tronquées.
+    """
+    chunks: list[bytes] = []
+    total = 0
+    async for chunk in stream.iter_chunked(65536):
+        total += len(chunk)
+        if total > limit:
+            return None
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
 def _is_https(request: web.Request) -> bool:
     # X-Forwarded-Proto ne sert qu'à poser l'attribut Secure : le falsifier ne donne aucun accès.
     return request.secure or request.headers.get("X-Forwarded-Proto", "").lower() == "https"
@@ -201,8 +217,8 @@ class PriceBotUIView(HomeAssistantView):
         if method in ("POST", "PUT", "DELETE"):
             if request.content_length is not None and request.content_length > MAX_REQUEST_BYTES:
                 return _error(sub, 413, "Requête trop volumineuse", "1 Mo maximum.", "too-large")
-            body = await request.content.read(MAX_REQUEST_BYTES + 1)
-            if len(body) > MAX_REQUEST_BYTES:
+            body = await _read_all(request.content, MAX_REQUEST_BYTES)
+            if body is None:
                 return _error(sub, 413, "Requête trop volumineuse", "1 Mo maximum.", "too-large")
 
         url_str = f"http://{target['host']}:{target['port']}/{sub}"
@@ -227,8 +243,8 @@ class PriceBotUIView(HomeAssistantView):
                 allow_redirects=False,
                 timeout=aiohttp.ClientTimeout(total=PROXY_TIMEOUT),
             ) as resp:
-                content = await resp.content.read(MAX_RESPONSE_BYTES + 1)
-                if len(content) > MAX_RESPONSE_BYTES:
+                content = await _read_all(resp.content, MAX_RESPONSE_BYTES)
+                if content is None:
                     return _error(sub, 502, "Réponse trop volumineuse", "Réponse des bots refusée.", "too-large")
                 status = resp.status
                 resp_headers = resp.headers
